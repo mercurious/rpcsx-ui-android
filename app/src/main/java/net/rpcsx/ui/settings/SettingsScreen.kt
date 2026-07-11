@@ -77,6 +77,7 @@ import androidx.compose.ui.unit.sp
 import androidx.documentfile.provider.DocumentFile
 import net.rpcsx.ui.settings.components.core.PreferenceHeader
 import net.rpcsx.ui.settings.components.core.PreferenceIcon
+import net.rpcsx.ui.settings.components.core.PreferenceSubtitle
 import net.rpcsx.ui.settings.components.core.PreferenceValue
 import net.rpcsx.ui.settings.components.preference.HomePreference
 import net.rpcsx.ui.settings.components.preference.HomeSwitchPreference
@@ -866,6 +867,24 @@ fun ControllerSettings(
                     leadingIcon = null,
                     onClick = { value ->
                         GeneralSettings.setValue("haptic_feedback", value)
+                        itemValue = value
+                    }
+                )
+            }
+
+            item {
+                var itemValue by remember {
+                    mutableStateOf(
+                        GeneralSettings["show_onscreen_controls"] as Boolean? ?: true
+                    )
+                }
+                SwitchPreference(
+                    checked = itemValue,
+                    title = stringResource(R.string.clanker_show_osc),
+                    subtitle = { PreferenceSubtitle(text = stringResource(R.string.clanker_show_osc_summary), maxLines = 3) },
+                    leadingIcon = null,
+                    onClick = { value ->
+                        GeneralSettings.setValue("show_onscreen_controls", value)
                         itemValue = value
                     }
                 )

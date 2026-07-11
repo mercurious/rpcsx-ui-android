@@ -10,6 +10,7 @@ import android.util.Log
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
 import android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
 import androidx.core.view.ViewCompat
@@ -100,6 +101,14 @@ class RPCSXActivity : ComponentActivity() {
                     window.setSustainedPerformanceMode(true)
                 }
             }
+        }
+
+        // Hide the touch overlay and its corner toggle entirely when the user
+        // plays on physical controls (settings > Gamepad Overlay). Read once at
+        // launch; takes effect on the next game start.
+        if ((GeneralSettings["show_onscreen_controls"] as? Boolean) == false) {
+            binding.padOverlay.visibility = View.GONE
+            binding.oscToggle.visibility = View.GONE
         }
 
         binding.oscToggle.setOnClickListener {

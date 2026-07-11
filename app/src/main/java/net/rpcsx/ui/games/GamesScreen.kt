@@ -570,7 +570,9 @@ fun GamesScreen(navigateToConfig: (Game) -> Unit = {}) {
     }
 
     LaunchedEffect(Unit) {
-        if (!updatesChecked) {
+        // Startup check is opt-out (settings > Download Channels): with it off,
+        // cores/UI only change when the user checks manually.
+        if (!updatesChecked && (GeneralSettings["auto_update_check"] as? Boolean ?: true)) {
             updatesChecked = true
             checkForUpdates()
         }

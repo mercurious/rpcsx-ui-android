@@ -35,10 +35,11 @@ android {
     ndkVersion = "29.0.13113456"
 
     defaultConfig {
-        // Distinct from official RPCSX (net.rpcsx) so this fork installs
-        // side-by-side instead of overwriting it. The Kotlin namespace stays
+        // Distinct from official RPCSX (net.rpcsx) and RPCSX-Clanker
+        // (net.rpcsx.clanker) so this ETK garage build installs side-by-side
+        // with both instead of overwriting either. The Kotlin namespace stays
         // net.rpcsx; only the installed package identity changes here.
-        applicationId = "net.rpcsx.clanker"
+        applicationId = "net.rpcsx.etk"
         minSdk = 29
         targetSdk = 35
         versionCode = System.getenv("RX_VERSION_CODE")?.toIntOrNull() ?: gitDateCode(rootDir)

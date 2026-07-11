@@ -14,7 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -22,13 +25,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import net.rpcsx.ui.settings.components.core.PreferenceSubtitle
 import net.rpcsx.ui.settings.components.preference.RegularPreference
+import net.rpcsx.ui.settings.components.preference.SwitchPreference
+import net.rpcsx.utils.GeneralSettings
 import net.rpcsx.R
 
 const val DefaultGpuDriverChannel = "https://github.com/K11MCH1/AdrenoToolsDrivers"
-const val ReleaseUiChannel = "https://github.com/Ouroboros420/rpcsx-ui-android"
-const val DevUiChannel = "https://github.com/Ouroboros420/rpcsx-ui-android"
-const val ReleaseRpcsxChannel = "https://github.com/Ouroboros420/rpcsx"
-const val DevRpcsxChannel = "https://github.com/Ouroboros420/rpcsx"
+const val ReleaseUiChannel = "https://github.com/mercurious/rpcsx-ui-android"
+const val DevUiChannel = "https://github.com/mercurious/rpcsx-ui-android"
+const val ReleaseRpcsxChannel = "https://github.com/mercurious/rpcsx"
+const val DevRpcsxChannel = "https://github.com/mercurious/rpcsx"
 
 fun channelToUiText(channel: String, releaseRepo: String, devRepo: String): String {
     if (channel == releaseRepo) return "Release"
@@ -104,6 +109,20 @@ fun UpdateChannelsScreen(
                 onClick = {
                     navigateTo("gpu_driver_channels")
                 })
+
+            var autoUpdateCheck by remember {
+                mutableStateOf(GeneralSettings["auto_update_check"] as? Boolean ?: true)
+            }
+            SwitchPreference(
+                checked = autoUpdateCheck,
+                title = stringResource(R.string.clanker_auto_update_check),
+                subtitle = { PreferenceSubtitle(text = stringResource(R.string.clanker_auto_update_check_summary), maxLines = 3) },
+                leadingIcon = null,
+                onClick = { value ->
+                    GeneralSettings.setValue("auto_update_check", value)
+                    autoUpdateCheck = value
+                }
+            )
         }
     }
 }

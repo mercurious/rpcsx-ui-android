@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">RPCSX-Clanker</string>
+    <string name="app_name" translatable="false">RPCSX ETK</string>
 
     <string name="add">Add</string>
     <string name="close">Close</string>
@@ -148,6 +148,10 @@
     <string name="clanker_tile_icons">Icons</string>
     <string name="clanker_tile_boxart">2D box art</string>
     <string name="clanker_tile_boxart3d">3D box art</string>
+    <string name="clanker_show_osc">Show on-screen controls</string>
+    <string name="clanker_show_osc_summary">Show the touch gamepad overlay and its corner toggle in-game. Turn off when using physical controls. Takes effect at next game launch.</string>
+    <string name="clanker_auto_update_check">Check for updates on launch</string>
+    <string name="clanker_auto_update_check_summary">Look for core and UI updates every time the app starts. When off, updates only happen when you check manually - your custom libraries always stick.</string>
 
     <!-- Netplay (RPCN) - community-PSN online play -->
     <string name="rpcn_title">Netplay (RPCN)</string>
