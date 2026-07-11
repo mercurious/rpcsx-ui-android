@@ -60,7 +60,7 @@ object UiUpdater {
             is GitHub.FetchResult.Success<*> -> {
                 val release = fetchResult.content as GitHub.Release
 
-                if (isNewer(release.name, BuildConfig.Version) && release.assets.find { it.name == "rpcsx-release.apk" }?.browser_download_url != null) {
+                if (isNewer(release.name, BuildConfig.Version) && release.assets.find { it.name == "rpcsx-etk-release.apk" }?.browser_download_url != null) {
                     return release.name
                 }
             }
@@ -78,7 +78,7 @@ object UiUpdater {
         when (val fetchResult = GitHub.fetchLatestRelease(url)) {
             is GitHub.FetchResult.Success<*> -> {
                 val release = fetchResult.content as GitHub.Release
-                val releaseAsset = release.assets.find { it.name == "rpcsx-release.apk" }
+                val releaseAsset = release.assets.find { it.name == "rpcsx-etk-release.apk" }
 
                 if (isNewer(release.name, BuildConfig.Version) && releaseAsset?.browser_download_url != null) {
                     val target = File(destinationDir, "rpcsx-${release.name}.apk")

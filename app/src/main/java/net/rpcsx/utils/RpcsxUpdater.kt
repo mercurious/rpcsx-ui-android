@@ -108,7 +108,9 @@ object RpcsxUpdater {
         GeneralSettings["rpcsx_arch"] = arch
     }
 
-    private fun assetNameFor(arch: String) = "librpcsx-android-${getAbi()}-$arch.so"
+    // ETK: etk-prefixed asset names disambiguate this specialty fork's releases from
+    // upstream/Clanker artifacts (mercurious/rpcsx channel publishes these names).
+    private fun assetNameFor(arch: String) = "librpcsx-etk-android-${getAbi()}-$arch.so"
 
     // Pick the best release asset for this device: an explicit user-selected arch if
     // that variant exists in the release, otherwise the highest shipped variant the
